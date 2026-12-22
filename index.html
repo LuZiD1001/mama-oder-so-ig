@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frohe Weihnachten Mama!</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#b8912f;--ink:#5a4a2a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);text-align:center;overflow-x:hidden;
+background:radial-gradient(ellipse at 50% -10%,#fff1bf 0,#fffdf6 35%,#fff 65%,#eef3fb 100%) fixed}
+body::before{content:"";position:fixed;inset:-50%;pointer-events:none;
+background:repeating-conic-gradient(from 0deg at 50% 25%,rgba(255,215,110,.13) 0 6deg,transparent 6deg 18deg);animation:strahlen 90s linear infinite;transform-origin:50% 25%}
+@keyframes strahlen{to{transform:rotate(360deg)}}
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px}
+.engel{width:min(420px,92vw);animation:schweben 5s ease-in-out infinite}
+@keyframes schweben{50%{transform:translateY(-12px)}}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(3rem,11vw,6.5rem);color:var(--gold);line-height:1.15;text-shadow:0 0 24px #ffe9a3;animation:auf 2s both}
+@keyframes auf{from{opacity:0;transform:scale(.85);filter:blur(10px)}}
+button{margin-top:36px;font:600 1.3rem 'Cormorant Garamond',serif;color:var(--ink);background:#fff;border:2px solid var(--gold);border-radius:40px;padding:12px 34px;cursor:pointer;box-shadow:0 0 22px #ffe39a}
+#teil2{display:none}
+#teil2.an{display:flex}
+h2{font-weight:600;font-size:clamp(1.7rem,5.5vw,2.9rem);max-width:20ch;line-height:1.25;animation:auf 1.6s both}
+.pfeil{width:64px;height:100px;margin:12px 0;animation:auf 1s 1.2s both}
+.pfeil svg{animation:hupf 1s ease-in-out infinite}
+@keyframes hupf{50%{transform:translateY(14px)}}
+figure{width:min(760px,100%);padding:10px;background:#fff;border:3px solid var(--gold);border-radius:220px 220px 14px 14px;overflow:hidden;box-shadow:0 0 50px #ffe08a;animation:auf 2s 1.6s both}
+img{display:block;width:100%;border-radius:200px 200px 8px 8px}
+.feder{position:fixed;top:-40px;width:12px;height:32px;background:linear-gradient(90deg,#fff,#dfe6f3);border-radius:100% 0 100% 0;box-shadow:0 0 8px #d8c98f;pointer-events:none;z-index:5;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(80px,115vh) rotate(380deg)}}
+@media(prefers-reduced-motion:reduce){*,body::before{animation:none!important}.feder{display:none}}
+</style>
+</head>
+<body>
+<section>
+  <svg class="engel" viewBox="0 0 420 240" aria-hidden="true">
+    <ellipse cx="210" cy="40" rx="52" ry="14" fill="none" stroke="#e2b93f" stroke-width="7"/>
+    <g id="fluegel" fill="#fff" stroke="#c9a54a" stroke-width="2">
+      <path d="M185 130C150 40 70 30 12 60c25 6 38 14 46 24-18 0-30 4-40 12 24 2 42 8 52 18-16 2-26 8-34 18 24-2 42 2 56 10-12 6-18 12-22 22 40-14 90-6 115-34z"/>
+    </g>
+    <use href="#fluegel" transform="translate(420 0) scale(-1 1)"/>
+    <path d="M200 70h20v38h32v20h-32v82h-20v-82h-32v-20h32z" fill="#e2b93f"/>
+  </svg>
+  <h1>Frohe Weihnachten Mama!</h1>
+  <button id="weiter">Öffne dein Geschenk</button>
+</section>
+<section id="teil2">
+  <h2>Kommt dir dieses Bild bekannt vor und was ist wohl hinter der Tür?</h2>
+  <div class="pfeil" aria-hidden="true"><svg viewBox="0 0 64 100"><path d="M24 4h16v58h20L32 96 4 62h20z" fill="#e2b93f" stroke="#fff" stroke-width="3"/></svg></div>
+  <figure><img src="bild.jpg" alt="Eine Mutter mit Fahrrad und Kind im Kindersitz vor einer weißen Tür"></figure>
+</section>
+<audio id="lied" src="lied.mp3" loop preload="auto"></audio>
+<script>
+weiter.onclick=()=>{lied.play();teil2.classList.add('an');teil2.scrollIntoView({behavior:'smooth'})};
+for(let i=0;i<22;i++){const f=document.createElement('i');f.className='feder';f.style.left=Math.random()*100+'vw';f.style.animationDuration=9+Math.random()*10+'s';f.style.animationDelay=-Math.random()*18+'s';document.body.appendChild(f)}
+</script>
+</body>
+</html>
